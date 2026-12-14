@@ -1,0 +1,39 @@
+<main class="container">
+  <header>
+    <h1>Gestor de Tareas</h1>
+    <p>Almacenamiento local persistente sin servidor</p>
+  </header>
+
+  @if (taskService.storageError(); as error) {
+    <div class="alert-error" role="alert">
+      <span>{{ error }}</span>
+      <button
+        type="button"
+        class="alert-close"
+        aria-label="Cerrar alerta"
+        (click)="taskService.clearStorageError()"
+      >
+        ×
+      </button>
+    </div>
+  }
+
+  <app-task-form
+    [editingTask]="editingTask()"
+    (saveTask)="onSaveTask($event)"
+    (cancelEdit)="onCancelEdit()"
+  />
+
+  <app-task-filters
+    [pendingCount]="taskService.pendingCount()"
+    [currentFilter]="taskService.filter()"
+    (filterChange)="onFilterChange($event)"
+  />
+
+  <app-task-list
+    [tasks]="taskService.filteredTasks()"
+    (toggleStatus)="onToggleStatus($event)"
+    (editTask)="onStartEdit($event)"
+    (deleteTask)="onDeleteTask($event)"
+  />
+</main>

@@ -1,0 +1,28 @@
+<form class="task-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <div class="form-row">
+    <input
+      #titleInput
+      type="text"
+      id="task-title"
+      formControlName="title"
+      placeholder="¿Qué tarea necesitas realizar?"
+      required
+      maxlength="120"
+    />
+    <select id="task-priority" formControlName="priority" aria-label="Prioridad">
+      <option value="baja">Baja</option>
+      <option value="media">Media</option>
+      <option value="alta">Alta</option>
+    </select>
+  </div>
+  <div class="form-row">
+    <button type="submit" id="submit-btn" class="btn-primary">
+      {{ isEditing() ? 'Guardar Cambios' : 'Agregar Tarea' }}
+    </button>
+    @if (isEditing()) {
+      <button type="button" id="cancel-btn" class="btn-secondary" (click)="onCancel()">
+        Cancelar Edición
+      </button>
+    }
+  </div>
+</form>

@@ -1,0 +1,30 @@
+<ul id="task-list" class="task-list">
+  @for (task of tasks(); track task.id) {
+    <li class="task-item" [class.completed]="task.completed" [attr.data-id]="task.id">
+      <div class="task-info">
+        <input
+          type="checkbox"
+          [checked]="task.completed"
+          aria-label="Marcar como completada"
+          (change)="toggleStatus.emit(task.id)"
+        />
+        <div class="task-details">
+          <span class="task-text">{{ task.title }}</span>
+          <div class="task-meta">
+            <span [class]="'badge badge-' + task.priority">{{ task.priority }}</span>
+            <span>Creada: {{ task.createdAt }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-actions">
+        <button type="button" class="btn-edit" (click)="editTask.emit(task)">Editar</button>
+        <button type="button" class="btn-delete" (click)="deleteTask.emit(task.id)">
+          Eliminar
+        </button>
+      </div>
+    </li>
+  } @empty {
+    <li class="empty-state">No hay tareas para mostrar en esta vista.</li>
+  }
+</ul>
