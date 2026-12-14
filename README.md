@@ -36,3 +36,5 @@ npm test
 - `src/app/components/task-filters/`: Contador de pendientes y filtros (`Todas`, `Pendientes`, `Completadas`).
 - `src/app/components/task-list/`: Listado de tareas con prioridad, estado completado y acciones.
 - `src/app/app.*`: Contenedor principal que coordina formulario, filtros y listado.
+
+Para ver el detalle completo de arquitectura, diagramas y el seguimiento paso a paso desde la carga inicial hasta cada acción, consulta [ARQUITECTURA.md](./ARQUITECTURA.md).
